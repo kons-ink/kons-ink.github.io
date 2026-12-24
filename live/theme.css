@@ -1,0 +1,8 @@
+h2 { font-family: kons-text; font-style: italic; font-weight: normal; font-size: 1.75em; text-align: left; text-indent: 0; margin: 0 0 1.1em; hyphens: manual }
+h2::after { content: url(bar.svg); display: block; text-indent: 0; margin: 0 }
+h2 + p { text-indent: 0 }
+h2 + p::first-letter { float: left; initial-letter: 3; font-family: kons-display; font-style: normal; font-weight: normal }
+h2 + p::first-line { font-variant: small-caps; letter-spacing: 0 }
+@page { @top-left { content: string(author); font-variant: small-caps; text-transform: lowercase; font-size: .72em; letter-spacing: .1em; color:#555; border-bottom: 2px solid #000; padding-bottom: 8px }
+ @top-right { content: string(title); font-variant: small-caps; text-transform: lowercase; font-size: .72em; letter-spacing: .1em; color:#555; padding-bottom: 8px }
+ @bottom-center { content: string(folio); font-family: kons-display; font-size: .78em } }
