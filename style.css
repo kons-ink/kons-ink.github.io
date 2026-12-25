@@ -59,7 +59,7 @@ h3{font-size:24px;line-height:1.2;font-weight:600}
 .speed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px clamp(36px,6vw,96px);align-items:center}
 .speed .fig{font-size:clamp(110px,17vw,240px);white-space:nowrap;color:#F0493D}
 .speed .fig i{font-style:normal;font-size:.36em;margin-left:.08em}
-.speed .big{font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.15;margin-bottom:14px;text-wrap:balance}
+.speed .big{font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.15;text-wrap:balance}
 
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:start}
 .facts{display:grid;gap:22px}
