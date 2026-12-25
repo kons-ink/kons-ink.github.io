@@ -46,17 +46,16 @@ h3{font-size:24px;line-height:1.2;font-weight:600}
 .install .sha{margin-top:14px;overflow-wrap:anywhere}
 .sheet{position:relative;z-index:1}
 .sheet img{width:100%;background:#fff;border:1px solid var(--ink)}
-.sheet figcaption{margin-top:12px;min-height:2.8em}
+.sheet figcaption{margin-top:4px;min-height:1.4em}
 
 /* The live page: libkons in WebAssembly, in place of the picture. */
 .page{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom}
 .page canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--ink)}
-.live{margin-top:10px}
-.live .row{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center}
-.live .size{display:flex;gap:18px;margin-left:auto}
+.live{margin-top:6px}
+.live{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center}
+.live [data-do=open]{margin-left:auto}
 .live button{background:none;border:0;padding:0;color:inherit;font-family:inherit;cursor:pointer;font-size:21px}
 .live button:hover span{border-bottom-style:solid}
-.live .own{gap:0 16px}
 .live[hidden],.live [hidden]{display:none}
 
 .dark{background:var(--ink);color:var(--paper)}

@@ -115,10 +115,9 @@ class Live {
     this.picture = this.sheet.querySelector('img');
     this.say = this.sheet.querySelector('[data-say]');
     this.t = root.dataset; // the words, in the page's language
-    this.scale = 1; this.at = { chapter: 0, page: 0 }; this.lengths = [];
+    this.at = { chapter: 0, page: 0 }; this.lengths = [];
     const on = (what, fn) => root.querySelector(`[data-do=${what}]`).addEventListener('click', () => this.run(fn));
     on('next', () => this.turn(1)); on('back', () => this.turn(-1));
-    on('bigger', () => this.resize(this.scale * 1.12)); on('smaller', () => this.resize(this.scale / 1.12));
     this.file = root.querySelector('input[type=file]');
     root.querySelector('[data-do=open]').addEventListener('click', () => this.file.click());
     this.file.addEventListener('change', () => { const f = this.file.files[0]; this.file.value = ''; if (f) this.run(() => this.own(f)); });
@@ -145,7 +144,7 @@ class Live {
     this.sheet.addEventListener('dragover', e => e.preventDefault());
     this.sheet.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) this.run(() => this.own(f)); });
     let width = innerWidth, wait;
-    addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; clearTimeout(wait); wait = setTimeout(() => this.canvas && this.page.clientWidth && this.run(() => this.resize(this.scale)), 200); });
+    addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; clearTimeout(wait); wait = setTimeout(() => this.canvas && this.page.clientWidth && this.run(() => this.resize()), 200); });
     root.hidden = false;
   }
 
@@ -166,7 +165,7 @@ class Live {
     const css = this.page.clientWidth, dpr = Math.min(devicePixelRatio || 1, 3);
     const w = Math.max(240, Math.min(1600, Math.round(css * dpr)));
     // The inkBOOK's proportions, but never under 16 px on a phone.
-    return [w, Math.round(w * ASPECT), Math.max(8, Math.round(Math.max(w * 41 / 1072, 16 * w / css) * this.scale))];
+    return [w, Math.round(w * ASPECT), Math.round(Math.max(w * 41 / 1072, 16 * w / css))];
   }
   setup() { this.lib.open(...this.size()); this.lengths = []; }
 
@@ -206,9 +205,9 @@ class Live {
     this.show(true);
   }
 
-  async resize(scale) {
+  // A new width: lay the book out again and stay at the same place.
+  async resize() {
     await this.ready();
-    this.scale = Math.min(2.2, Math.max(.7, scale));
     this.lib.go(this.at.chapter);
     const place = this.lib.offset(this.at.page);
     this.setup();
