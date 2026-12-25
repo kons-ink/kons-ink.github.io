@@ -12,4 +12,5 @@ The Kons website: plain HTML and CSS, no build step, no third-party requests. On
 
 At the first release, add the latest version and the signing certificate's SHA-256 to `#status` on both
 front pages: the app's Licences screen sends people here for them.
+After changing `style.css` or `live/live.js`, change their `?v=` in every page: Cloudflare caches them for hours.
 Look at it locally: `python3 -m http.server`, then http://localhost:8000.
