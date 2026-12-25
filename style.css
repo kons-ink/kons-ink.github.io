@@ -23,6 +23,8 @@ h3{font-size:24px;line-height:1.2;font-weight:600}
 .small{font-size:17px;line-height:1.4;color:var(--gray);max-width:42em}
 .fig{font-family:var(--figures);font-weight:900;line-height:.86}
 
+.nb{white-space:nowrap}
+
 /* Lettered buttons: words with a double underline, never boxes. */
 .go{display:inline-flex;align-items:center;gap:12px;min-height:48px;text-decoration:none;font-variant-caps:all-small-caps;letter-spacing:.1em;font-size:23px;line-height:1.1}
 .go span{border-bottom:3px double currentColor;padding-bottom:2px}
@@ -38,7 +40,10 @@ h3{font-size:24px;line-height:1.2;font-weight:600}
 .mark{max-width:600px;margin-bottom:clamp(32px,4vw,56px)}
 .mark svg{display:block;width:100%;height:auto}
 .hero h1{font-size:clamp(38px,5vw,64px);line-height:1.04;font-weight:500;margin-bottom:22px;text-wrap:balance}
-.hero .state{margin:22px 0 10px;font-style:italic}
+.install{margin-top:32px;max-width:36em}
+.install h2{font-size:28px;line-height:1.2;font-weight:600;margin-bottom:8px}
+.install ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.install .sha{margin-top:14px;overflow-wrap:anywhere}
 .sheet{position:relative;z-index:1}
 .sheet img{width:100%;background:#fff;border:1px solid var(--ink)}
 .sheet figcaption{margin-top:12px;min-height:2.8em}
@@ -69,12 +74,6 @@ h3{font-size:24px;line-height:1.2;font-weight:600}
 .net svg{display:block;width:100%;height:auto}
 .net text{font-family:var(--words);fill:var(--ink)}
 
-table{width:100%;border-collapse:collapse;margin-top:32px}
-th{text-align:left;font-weight:400;color:var(--gray);padding:0 24px 8px 0;border-bottom:1px solid var(--ink)}
-td{vertical-align:top;padding:18px 24px 18px 0;border-bottom:1px solid var(--rule)}
-td:first-child{font-weight:600;width:34%}
-td:last-child,th:last-child{padding-right:0;width:16%}
-td:last-child{font:800 22px/1.3 var(--figures)}
 .name{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
 .year{position:relative;font-size:clamp(150px,23vw,320px);letter-spacing:-.01em}
 .year::after{content:"";position:absolute;left:38%;top:44%;width:66%;height:.085em;background:var(--red);transform:rotate(-5deg);transform-origin:left}
@@ -99,9 +98,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media(max-width:600px){
   body{font-size:19px}
-  thead{display:none}
-  tr{display:block;padding:16px 0;border-bottom:1px solid var(--rule)}
-  td,td:first-child,td:last-child{display:block;width:auto;padding:0 0 4px;border:0}
   .top{gap:0 16px;font-size:18px;letter-spacing:.05em}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

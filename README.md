@@ -10,7 +10,7 @@ The Kons website: plain HTML and CSS, no build step, no third-party requests. On
 | `live/` | the live page: libkons as WebAssembly, its fonts, theme, two public-domain books, and `LICENSES.txt` (must ship with them) |
 | `CNAME`, `.nojekyll` | GitHub Pages: the domain, and serve the files as they are |
 
-At the first release, add the latest version and the signing certificate's SHA-256 to `#status` on both
-front pages: the app's Licences screen sends people here for them.
+At the first release, replace the text in `#install` on both front pages with the APK link, the steps, the version
+and the signing certificate's SHA-256: the app's Licences screen sends people here for them.
 After changing `style.css` or `live/live.js`, change their `?v=` in every page: Cloudflare caches them for hours.
 Look at it locally: `python3 -m http.server`, then http://localhost:8000.
