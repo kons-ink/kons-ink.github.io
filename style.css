@@ -44,7 +44,7 @@ h3{font-size:24px;line-height:1.2;font-weight:600}
 .sheet figcaption{margin-top:12px;min-height:2.8em}
 
 /* The live page: libkons in WebAssembly, in place of the picture. */
-.page{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.page{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom}
 .page canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--ink)}
 .live{margin-top:10px}
 .live .row{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center}

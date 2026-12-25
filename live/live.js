@@ -125,7 +125,19 @@ class Live {
     this.page = document.createElement('div');
     this.page.className = 'page'; this.page.tabIndex = 0; this.page.setAttribute('role', 'group'); this.page.setAttribute('aria-label', this.t.label);
     this.picture.replaceWith(this.page); this.page.append(this.picture);
-    this.page.addEventListener('click', e => { const r = this.page.getBoundingClientRect(); this.run(() => this.turn(e.clientX - r.left < r.width / 3 ? -1 : 1)); });
+    // A swipe turns the page; up and down stays with the browser (touch-action in style.css).
+    let from = null, swiped = false;
+    this.page.addEventListener('pointerdown', e => { swiped = false; from = e.isPrimary && e.pointerType !== 'mouse' ? [e.clientX, e.clientY] : null; });
+    this.page.addEventListener('pointercancel', () => { from = null; });
+    this.page.addEventListener('pointerup', e => {
+      if (!from || !e.isPrimary) return;
+      const dx = e.clientX - from[0], dy = e.clientY - from[1];
+      from = null;
+      if (Math.abs(dx) < 30 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+      swiped = true; // no tap after a swipe
+      this.run(() => this.turn(dx < 0 ? 1 : -1));
+    });
+    this.page.addEventListener('click', e => { if (swiped) { swiped = false; return; } const r = this.page.getBoundingClientRect(); this.run(() => this.turn(e.clientX - r.left < r.width / 3 ? -1 : 1)); });
     this.page.addEventListener('keydown', e => {
       const by = { ArrowRight: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, PageUp: -1 }[e.key];
       if (by && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); this.run(() => this.turn(by)); }
