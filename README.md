@@ -10,5 +10,6 @@ The Kons website: plain HTML and CSS, no build step, no third-party requests. On
 | `live/` | the live page: libkons as WebAssembly, its fonts, theme, two public-domain books, and `LICENSES.txt` (must ship with them) |
 | `CNAME`, `.nojekyll` | GitHub Pages: the domain, and serve the files as they are |
 
-At a release, set `#version` and `#certificate` on both front pages.
+At the first release, add the latest version and the signing certificate's SHA-256 to `#status` on both
+front pages: the app's Licences screen sends people here for them.
 Look at it locally: `python3 -m http.server`, then http://localhost:8000.

@@ -113,7 +113,7 @@ class Live {
     this.root = root;
     this.sheet = root.closest('.sheet');
     this.picture = this.sheet.querySelector('img');
-    this.say = root.querySelector('[data-say]');
+    this.say = this.sheet.querySelector('[data-say]');
     this.t = root.dataset; // the words, in the page's language
     this.scale = 1; this.at = { chapter: 0, page: 0 }; this.lengths = [];
     const on = (what, fn) => root.querySelector(`[data-do=${what}]`).addEventListener('click', () => this.run(fn));
@@ -244,7 +244,7 @@ class Live {
     for (let i = 0; i < out.length; i++) out[i] = 0xff000000 | gray[i] * 0x010101;
     cx.putImageData(image, 0, 0);
     this.canvas.setAttribute('aria-label', `${lib.meta(1)}, ${this.t.page} ${folio}`);
-    if (speak) this.say.textContent = (since === undefined ? this.t.drawn : this.t.opened).replace('{ms}', ms.toLocaleString(document.documentElement.lang, { maximumFractionDigits: ms < 10 ? 1 : 0 })).replace('{n}', folio);
+    if (speak) this.say.textContent = (since === undefined ? this.t.drawn : this.t.opened).replace('{ms}', ms.toLocaleString(document.documentElement.lang, { maximumFractionDigits: ms < 10 ? 1 : 0 }));
   }
 }
 

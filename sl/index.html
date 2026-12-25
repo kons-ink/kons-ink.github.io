@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header class="top"><a href="#status">Kako daleč je</a><a href="privacy/">Zasebnost</a><a href="../" lang="en" hreflang="en">English</a></header>
+<header class="top"><a href="../" lang="en" hreflang="en">English</a></header>
 <main>
 <section class="hero"><div class="wrap">
 <div>
@@ -34,49 +34,37 @@
 <h1>Aplikacija za e-knjige, narejena za bralnike</h1>
 <p class="lead">Kons hitro odpre knjige EPUB tudi na počasnih bralnikih in poskrbi, da sta knjižnica in mesto branja enaka na vseh tvojih napravah. Sinhronizira po domačem Wi-Fi, brez oblaka, brez računa in brez sledenja.</p>
 <p class="state">Kons še nastaja, zato ga še ni mogoče prenesti.</p>
-<a class="go" href="#status"><span>Poglej, kako daleč je</span><b aria-hidden="true">→</b></a>
+<a class="go" href="#status"><span>Poglej stanje</span></a>
 </div>
-<figure class="sheet"><img src="../img/page-sl.png" width="1072" height="1448" alt="Prva stran romana Na klancu: tekoča glava, naslov poglavja v kurzivi nad poševnim črnim trakom, trivrstična inicialka in obojestransko poravnano besedilo."><div class="live" hidden data-book="na-klancu.epub" data-loading="Nalagam libkons …" data-drawn="Stran {n}. libkons jo je v tvojem brskalniku narisal v {ms} ms." data-opened="Tvoja knjiga je odprta. Odpiranje in izris strani {n} sta trajala {ms} ms." data-bad="Te knjige libkons ni mogel odpreti. Je EPUB brez zaščite proti kopiranju?" data-offline="Živa stran se ni naložila. Preveri povezavo in poskusi znova." data-first="To je prva stran." data-last="To je zadnja stran." data-page="stran" data-label="Živa stran. Obračaš jo s puščicama na tipkovnici.">
+<figure class="sheet"><img src="../img/page-sl.png" width="1072" height="1448" alt="Prva stran romana Na klancu: tekoča glava, naslov poglavja v kurzivi nad poševnim črnim trakom, trivrstična inicialka in obojestransko poravnano besedilo."><div class="live" hidden data-book="na-klancu.epub" data-loading="Nalagam libkons …" data-drawn="libkons je stran v tvojem brskalniku narisal v {ms} ms." data-opened="libkons je knjigo v tvojem brskalniku odprl in narisal v {ms} ms." data-bad="Te knjige libkons ni mogel odpreti. Je EPUB brez zaščite proti kopiranju?" data-offline="Živa stran se ni naložila. Preveri povezavo in poskusi znova." data-first="To je prva stran." data-last="To je zadnja stran." data-page="stran" data-label="Živa stran. Obračaš jo s puščicama na tipkovnici.">
 <div class="row"><button type="button" class="go" data-do="back"><span>Nazaj</span></button><button type="button" class="go" data-do="next"><span>Naprej</span></button><span class="size" role="group" aria-label="Velikost črk"><button type="button" class="go" data-do="smaller"><span>Manjše</span></button><button type="button" class="go" data-do="bigger"><span>Večje</span></button></span></div>
-<p class="small" data-say aria-live="polite">Obrni stran: libkons se bo naložil (približno 1,1 MB) in jo narisal tukaj, v tvojem brskalniku. Knjiga, ki jo odpreš, se nikamor ne pošlje.</p>
-<div class="row"><button type="button" class="go" data-do="open"><span>Odpri svoj EPUB</span></button><input type="file" accept=".epub,application/epub+zip" hidden></div>
-</div><figcaption class="small">Začetek romana <i>Na klancu</i>, kot ga nariše libkons, pogon v Konsu. To je pogon pri delu, ne posnetek zaslona aplikacije.</figcaption></figure>
+<div class="row own"><button type="button" class="go" data-do="open"><span>Odpri svoj EPUB</span></button><span class="small">Ostane na tvoji napravi.</span><input type="file" accept=".epub,application/epub+zip" hidden></div>
+</div><figcaption class="small" data-say aria-live="polite">Začetek romana <i>Na klancu</i>, kot ga nariše libkons, pogon v Konsu.</figcaption></figure>
 </div></section>
 
-<section class="band dark"><div class="wrap">
-<h2>Hiter tudi na procesorju z 1,3 GHz</h2>
-<dl class="nums">
-<div class="one"><dt>da Kons odpre knjigo</dt><dd class="fig">0,81<i>s</i></dd></div>
-<div><dt>da libkons pripravi prvo stran</dt><dd class="fig">45–50<i>ms</i></dd></div>
-<div><dt>pomnilnika za libkons</dt><dd class="fig">&lt; 7<i>MB</i></dd></div>
-</dl>
-<p class="small">Izmerjeno na bralniku inkBOOK Calypso Plus (Cortex-A35, 32-bitni Android 8.1) 22. decembra 2026. Čas za libkons zajema pripravo strani, ne pa osvežitve samega zaslona.</p>
+<section class="band dark"><div class="wrap speed">
+<h2 class="fig">0,81<i>s</i></h2>
+<div><p class="big">za odpiranje knjige na bralniku inkBOOK Calypso Plus s procesorjem 1,3 GHz.</p><p class="small">Izmerjeno 22. decembra 2026.</p></div>
 </div></section>
 
 <section class="band white"><div class="wrap two">
-<div class="last plain"><img src="../img/page-2-sl.png" width="1072" height="1448" loading="lazy" alt="Navadna stran romana Na klancu, ki jo je narisal libkons."></div>
-<div>
-<h2>Stran naj bo videti kot v knjigi</h2>
-<p class="lead">Največ dela je šlo v samo stran, ker jo gledaš ure in ure.</p>
-<ul class="facts">
-<li><b>Ena pisava, izbrana za branje.</b> EB Garamond, na bralniku večji in malo krepkejši.</li>
-<li><b>Enakomerne vrstice.</b> Kons pred prelomom pretehta cel odstavek in deli besede, tudi slovenske.</li>
-<li><b>Opombe na mestu.</b> Opomba se odpre kar na strani, ki jo bereš.</li>
-<li><b>Številka, ki jo potrebuješ.</b> Dotakni se številke strani in pokaže tiskano stran ali čas do konca poglavja.</li>
-<li><b>Za zaslon bralnika.</b> Črno na belem, brez animacij.</li>
-</ul>
-</div>
+<h2>Stavljeno kot tiskana knjiga</h2>
+<dl class="facts">
+<div><dt>Pisava</dt><dd>EB Garamond, na bralniku večji in malo krepkejši.</dd></div>
+<div><dt>Prelom vrstic</dt><dd>Kons pred prelomom pretehta cel odstavek in deli besede, tudi slovenske.</dd></div>
+<div><dt>Opombe</dt><dd>Odprejo se na strani, ki jo bereš.</dd></div>
+<div><dt>Številka strani</dt><dd>Dotakni se je in pokaže tiskano stran ali čas do konca poglavja.</dd></div>
+</dl>
 </div></section>
 
 <section class="band"><div class="wrap two">
 <div>
-<h2>Sinhronizacija, ki ostane doma</h2>
-<p class="lead">Naprave se najdejo v domačem omrežju in se pogovarjajo neposredno, šifrirano. Vmes ni nobenega strežnika, niti našega.</p>
-<ul class="facts">
-<li><b>Poveži enkrat.</b> Potrdi šestmestno kodo in napravi si odtlej zaupata.</li>
-<li><b>Potem pusti pri miru.</b> Knjige in mesto branja se sinhronizirajo, kadar sta obe napravi budni v istem omrežju Wi-Fi.</li>
-<li><b>Nadaljuj drugje.</b> Odloži bralnik, vzemi telefon in Kons ponudi nadaljevanje na istem mestu.</li>
-</ul>
+<h2>Sinhronizacija po domačem Wi-Fi</h2>
+<dl class="facts">
+<div><dt>Povezovanje</dt><dd>Na obeh napravah enkrat potrdi šestmestno kodo.</dd></div>
+<div><dt>Sinhroniziranje</dt><dd>Napravi se povežeta neposredno in promet šifrirata. Knjige in mesto branja se sinhronizirajo, kadar sta obe budni.</dd></div>
+<div><dt>Nadaljevanje</dt><dd>Ko vzameš v roke drugo napravo, Kons ponudi nadaljevanje na istem mestu.</dd></div>
+</dl>
 </div>
 <div class="net"><svg viewBox="0 0 640 470" role="img" aria-label="Bralnik Gaber, telefon Lipa in računalnik Brin, med seboj povezani v domačem omrežju Wi-Fi.">
 <rect x="4" y="4" width="632" height="462" fill="none" stroke="#161513" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
@@ -95,45 +83,35 @@
 </svg></div>
 </div></section>
 
-<section class="band dark"><div class="wrap two" style="align-items:start">
-<div><h2>libkons, pogon v notranjosti</h2><p class="lead">Veliko aplikacij za branje knjigo prikaže v oknu brskalnika. Kons vsako stran nariše sam, s knjižnico, napisano za počasne procesorje in malo pomnilnika.</p></div>
-<ul class="facts" style="margin-top:0">
-<li><b>Napisan v Zigu, uporaben iz C-ja.</b> Majhen vmesnik C, ki ga lahko vgradi vsaka aplikacija ali naprava.</li>
-<li><b>Brez brskalnika.</b> Brez spletnega pogleda in skript. Knjižnica se ne dotika datotek ne omrežja.</li>
-<li><b>EPUB 2 in 3.</b> Prelivno in fiksno postavljene knjige, tabele, opombe ter slike PNG, JPEG, GIF, WebP in SVG.</li>
-<li><b>Licenca MIT.</b> Javno bo na naslovu github.com/kons-ink/libkons. Kode tam še ni.</li>
-</ul>
+<section class="band dark"><div class="wrap two">
+<h2>libkons, pogon, ki nariše stran</h2>
+<dl class="facts">
+<div><dt>Hitrost</dt><dd>Na inkBOOKU pripravi prvo stran v 45–50 ms in porabi manj kot 7 MB pomnilnika.</dd></div>
+<div><dt>Oblike</dt><dd>EPUB 2 in 3, prelivna in fiksna postavitev, tabele, opombe ter slike PNG, JPEG, GIF, WebP in SVG.</dd></div>
+<div><dt>Vgradnja</dt><dd>Napisan v Zigu, z majhnim vmesnikom C za vsako aplikacijo ali napravo. Ne potrebuje brskalnika in se ne dotika datotek ne omrežja.</dd></div>
+</dl>
 </div></section>
 
 <section class="band" id="status"><div class="wrap">
-<h2>Kako daleč je</h2>
-<p class="lead" style="margin-top:16px">Ne Kons ne libkons še nista izdana. Tako je danes, brez obljubljenih datumov.</p>
+<h2>Stanje</h2>
 <table>
 <thead><tr><th scope="col">Del</th><th scope="col">Stanje</th><th scope="col">Licenca</th></tr></thead>
 <tbody>
-<tr><td>Kons za Android</td><td>Deluje na bralniku inkBOOK Calypso Plus, za katerega je narejen. Pred prvo izdajo dobiva novo podobo. Ista aplikacija je za druge bralnike in telefone z Androidom.</td><td>GPLv3</td></tr>
-<tr><td>Kons za iPhone in Mac</td><td>V izdelavi. Tudi ta dva bosta prešla na libkons.</td><td>GPLv3</td></tr>
-<tr><td>libkons</td><td>Deluje, različica 0.x. Vmesnik se lahko do 1.0 še spremeni.</td><td>MIT</td></tr>
+<tr><td>Kons za Android</td><td>Deluje na bralniku inkBOOK Calypso Plus. Pred prvo izdajo dobiva novo podobo. Ista aplikacija bo za druge bralnike in telefone z Androidom.</td><td>GPLv3</td></tr>
+<tr><td>Kons za iPhone in Mac</td><td>V izdelavi.</td><td>GPLv3</td></tr>
+<tr><td>libkons</td><td>Deluje. Vmesnik se lahko do različice 1.0 še spremeni. Koda bo na naslovu github.com/kons-ink/libkons.</td><td>MIT</td></tr>
 </tbody>
 </table>
-<!-- Release: at the first release replace the two dd values, and link the version to the APK. The app's Licences screen sends people here. -->
-<h3 class="rel" id="release">Izdaja in podpis</h3>
-<dl class="release">
-<div><dt>Zadnja različica</dt><dd id="version">Še ni izdana</dd></div>
-<div><dt>Potrdilo za podpisovanje, <span class="nb">SHA-256</span></dt><dd id="certificate">Objavljeno tukaj ob prvi izdaji</dd></div>
-</dl>
-<p class="small" style="margin-top:24px">Zaslon Licence v aplikaciji pokaže potrdilo, s katerim je podpisana tvoja kopija. Če se ujema s tem tukaj, je kopija naša.</p>
 </div></section>
 
 <section class="band white clip"><div class="wrap name">
 <div class="year fig" aria-hidden="true">1926</div>
-<div class="txt"><h2>Zakaj »Kons«</h2><p>Srečko Kosovel, pesnik s Krasa, je svoje <i>konse</i> pisal v letih 1925 in 1926: pesmi iz besed, številk, formul in puščic, postavljene kot kolaži. Izšle so šele leta 1967, štiri desetletja po njegovi smrti.</p><p style="margin-top:14px">Pisal je tudi tihe pesmi o borih in kamnu. Kons si sposoja oboje: kolaž za začetke poglavij in okvir, tišino za stran, ki jo bereš.</p></div>
+<div class="txt"><h2>Zakaj »Kons«</h2><p>Srečko Kosovel, pesnik s Krasa, je svoje <i>konse</i> pisal v letih 1925 in 1926: pesmi iz besed, številk, formul in puščic, postavljene kot kolaži. Kons ima po njih ime in videz začetkov poglavij.</p></div>
 </div></section>
 </main>
 <footer><div class="wrap">
 <a href="mailto:hello@kons.ink">hello@kons.ink</a>
 <a href="privacy/">Zasebnost</a>
-<span class="end">Pisavi: EB Garamond in Archivo, SIL Open Font License</span>
 </div></footer>
 <script type="module" src="../live/live.js"></script>
 </body>
