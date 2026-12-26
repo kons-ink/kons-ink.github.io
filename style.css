@@ -81,6 +81,10 @@ h3{font-size:24px;line-height:1.2;font-weight:600}
 .facts{display:grid;gap:22px}
 .facts dt{font-weight:600}
 .two>div .facts{margin-top:28px}
+.can{margin-top:28px}
+.can .facts{margin-top:18px}
+.end{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:24px clamp(36px,6vw,96px);align-items:center}
+.end .go{margin-top:6px}
 .white{background:#fff}
 .net svg{display:block;width:100%;height:auto}
 .net text{font-family:var(--words);fill:var(--ink)}
@@ -102,6 +106,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .text h2{font-size:28px;margin:40px 0 10px}
 .text p+p{margin-top:14px}
 .text .lead{margin-top:24px}
+.text table{border-collapse:collapse;width:100%}
+.text th,.text td{text-align:left;font-weight:400;padding:8px 16px 8px 0;border-bottom:1px solid var(--rule)}
+.text thead th{color:var(--gray);border-color:var(--ink)}
+.text tbody th{font-weight:600}
+.text th:last-child,.text td:last-child{padding-right:0}
 
 @media(max-width:900px){
   .two,.name{grid-template-columns:minmax(0,1fr)}
@@ -112,6 +121,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .sheet{width:100%;max-width:480px;margin-inline:auto}
 }
 @media(max-width:600px){
+  .end{grid-template-columns:minmax(0,1fr)}
+  .text table{font-size:17px}
+  .text th,.text td{padding-right:8px}
   .top{padding-block:4px}
   .mark{max-width:min(78vw,300px);margin-top:0}
   .hero h1{margin-bottom:14px}

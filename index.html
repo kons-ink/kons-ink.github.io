@@ -23,7 +23,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon-180.png">
 <link rel="preload" href="fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=aea834fb">
+<link rel="stylesheet" href="style.css?v=9881fe08">
 </head>
 <body>
 <header class="top"><a href="sl/" lang="sl" hreflang="sl">Slovenščina</a></header>
@@ -38,7 +38,7 @@
 <p>The first release is not out yet. When it is, the APK file for <span class="nb">e-readers</span> and phones will be here. Kons for iPhone and Mac is still being built.</p>
 </section>
 </div>
-<figure class="sheet"><p class="invite" hidden>Turn the page or <button type="button" data-do="open">open your own EPUB</button>.</p><img src="img/page-en.png" width="1072" height="1448" alt="The first page of Pride and Prejudice: a running head, an italic chapter title over a slanted black strip, a three-line initial and justified text."><div class="live" hidden data-book="pride-and-prejudice.epub" data-loading="Loading libkons…" data-bad="libkons could not open this book. Is it an EPUB without copy protection?" data-offline="The live page did not load. Check the connection and try again." data-first="This is the first page." data-last="This is the last page." data-page="page" data-label="A live page. Turn it with the arrow keys.">
+<figure class="sheet" id="book"><p class="invite" hidden>Turn the page or <button type="button" data-do="open">open your own EPUB</button>.</p><img src="img/page-en.png" width="1072" height="1448" alt="The first page of Pride and Prejudice: a running head, an italic chapter title over a slanted black strip, a three-line initial and justified text."><div class="live" hidden data-book="pride-and-prejudice.epub" data-loading="Loading libkons…" data-bad="libkons could not open this book. Is it an EPUB without copy protection?" data-offline="The live page did not load. Check the connection and try again." data-first="This is the first page." data-last="This is the last page." data-page="page" data-label="A live page. Turn it with the arrow keys.">
 <button type="button" class="go" data-do="back"><span>Back</span></button><button type="button" class="go" data-do="next"><span>Next</span></button><span class="sr" data-at role="status"></span><input type="file" accept=".epub,application/epub+zip" hidden>
 </div><figcaption class="small" data-say aria-live="polite">Your book stays in this browser.</figcaption></figure>
 </div></section>
@@ -50,7 +50,7 @@
 <li><span>KOReader</span><div><i style="--v:0.587"></i><b class="fig">2.1&nbsp;s</b></div></li>
 <li><span>Readium</span><div><i style="--v:1.000"></i><b class="fig">3.6&nbsp;s</b></div></li>
 </ul>
-<p class="small">From tap to first page, median of five runs, Readium in a test app. Opening the same book again is equally fast in Kons and KOReader.</p>
+<p class="small">From tap to first page. Opening the same book again is equally fast in Kons and KOReader. <a href="benchmark/">How we measure</a></p>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -91,15 +91,41 @@
 <section class="band dark"><div class="wrap two">
 <h2>libkons, the engine that draws the page</h2>
 <dl class="facts">
-<div><dt>Speed</dt><dd>It prepares the first page in 45–50 ms and uses less than 7 MB of memory on the inkBOOK.</dd></div>
-<div><dt>Formats</dt><dd>EPUB 2 and 3, reflowable and fixed layout, with tables, footnotes, and PNG, JPEG, GIF, WebP and SVG images.</dd></div>
+<div><dt>Speed</dt><dd>It prepares the first page in 45–50 ms and uses <span class="nb">6–9 MB</span> of memory on the inkBOOK.</dd></div>
+<div><dt>EPUB standard</dt><dd>It passes 76% of the W3C tests for EPUB 3.3 reading systems.</dd></div>
 <div><dt>Embedding</dt><dd>Written in Zig, with a small C interface for any app or device. It needs no browser and does not touch files or the network. It also draws the book at the top of this page.</dd></div>
 </dl>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What Kons can and can’t do</h2>
+<div class="two can">
+<div><h3>It can</h3>
+<dl class="facts">
+<div><dt>Read EPUB 2 and 3</dt><dd>Reflowable and fixed layout, with tables, footnotes, and PNG, JPEG, GIF, WebP and SVG images.</dd></div>
+<div><dt>Adjust the page</dt><dd>Set the text size, line spacing and margins.</dd></div>
+<div><dt>Find books on the e-reader</dt><dd>It lists the EPUB files in Download, Books and Documents, ready to add.</dd></div>
+<div><dt>Speak English and Slovenian</dt><dd>The whole app is in both languages.</dd></div>
+</dl></div>
+<div><h3>It can’t</h3>
+<dl class="facts">
+<div><dt>Search or mark text</dt><dd>There is no search inside a book, and no bookmarks or highlights.</dd></div>
+<div><dt>Read aloud</dt><dd>There is no speech or audio.</dd></div>
+<div><dt>Open protected books</dt><dd>Books with DRM stay closed.</dd></div>
+<div><dt>Draw formulas or right-to-left text</dt><dd>MathML, Arabic and Hebrew are not supported.</dd></div>
+</dl></div>
+</div>
 </div></section>
 
 <section class="band white clip"><div class="wrap name">
 <div class="year fig" aria-hidden="true">1926</div>
 <div class="txt"><h2>Why “Kons”</h2><p>Srečko Kosovel, a poet from the Slovenian Karst, wrote his <i>konsi</i> in 1925 and 1926: poems built from words, numbers, formulas and arrows, set like collages. Kons takes its name and the look of its title pages from them.</p></div>
+</div></section>
+
+<section class="band dark"><div class="wrap end">
+<h2>Try it with your own book</h2>
+<div><p>It opens in your browser, at the top of this page.</p>
+<a class="go" href="#book" data-own><span>Open your own EPUB</span></a></div>
 </div></section>
 </main>
 <footer><div class="wrap">
@@ -107,6 +133,6 @@
 <a href="privacy/">Privacy</a>
 <span class="lic"><span>Kons: GPLv3</span> <span>libkons: MIT</span></span>
 </div></footer>
-<script type="module" src="live/live.js?v=752e766e"></script>
+<script type="module" src="live/live.js?v=6a452cd6"></script>
 </body>
 </html>

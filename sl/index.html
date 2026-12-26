@@ -23,7 +23,7 @@
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon-180.png">
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=aea834fb">
+<link rel="stylesheet" href="../style.css?v=9881fe08">
 </head>
 <body>
 <header class="top"><a href="../" lang="en" hreflang="en">English</a></header>
@@ -38,7 +38,7 @@
 <p>Prva izdaja še ni na voljo. Ko izide, bo tukaj APK za bralnike in telefone. Različica za iPhone in Mac še nastaja.</p>
 </section>
 </div>
-<figure class="sheet"><p class="invite" hidden>Obrni stran ali <button type="button" data-do="open">odpri svoj EPUB</button>.</p><img src="../img/page-sl.png" width="1072" height="1448" alt="Prva stran romana Na klancu: na vrhu ime avtorja in naslov knjige, pod njima ležeč naslov poglavja in poševen črn trak, nato besedilo z veliko začetno črko čez tri vrstice."><div class="live" hidden data-book="na-klancu.epub" data-loading="libkons se nalaga …" data-bad="Te knjige ni bilo mogoče odpreti. Preveri, ali je v obliki EPUB in brez zaščite proti kopiranju." data-offline="Strani ni bilo mogoče naložiti. Preveri internetno povezavo in poskusi znova." data-first="To je prva stran." data-last="To je zadnja stran." data-page="stran" data-label="Stran knjige, ki jo obračaš s puščicama na tipkovnici.">
+<figure class="sheet" id="book"><p class="invite" hidden>Obrni stran ali <button type="button" data-do="open">odpri svoj EPUB</button>.</p><img src="../img/page-sl.png" width="1072" height="1448" alt="Prva stran romana Na klancu: na vrhu ime avtorja in naslov knjige, pod njima ležeč naslov poglavja in poševen črn trak, nato besedilo z veliko začetno črko čez tri vrstice."><div class="live" hidden data-book="na-klancu.epub" data-loading="libkons se nalaga …" data-bad="Te knjige ni bilo mogoče odpreti. Preveri, ali je v obliki EPUB in brez zaščite proti kopiranju." data-offline="Strani ni bilo mogoče naložiti. Preveri internetno povezavo in poskusi znova." data-first="To je prva stran." data-last="To je zadnja stran." data-page="stran" data-label="Stran knjige, ki jo obračaš s puščicama na tipkovnici.">
 <button type="button" class="go" data-do="back"><span>Nazaj</span></button><button type="button" class="go" data-do="next"><span>Naprej</span></button><span class="sr" data-at role="status"></span><input type="file" accept=".epub,application/epub+zip" hidden>
 </div><figcaption class="small" data-say aria-live="polite">Tvoja knjiga ostane v tem brskalniku.</figcaption></figure>
 </div></section>
@@ -50,7 +50,7 @@
 <li><span>KOReader</span><div><i style="--v:0.587"></i><b class="fig">2,1&nbsp;s</b></div></li>
 <li><span>Readium</span><div><i style="--v:1.000"></i><b class="fig">3,6&nbsp;s</b></div></li>
 </ul>
-<p class="small">Od dotika do prve strani, mediana petih meritev, Readium v testni aplikaciji. Ob ponovnem odpiranju iste knjige sta Kons in KOReader enako hitra.</p>
+<p class="small">Od dotika do prve strani. Ob ponovnem odpiranju iste knjige sta Kons in KOReader enako hitra. <a href="meritev/">Kako merimo</a></p>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -91,15 +91,41 @@
 <section class="band dark"><div class="wrap two">
 <h2>Za prikaz strani skrbi libkons</h2>
 <dl class="facts">
-<div><dt>Hitrost</dt><dd>Na inkBOOKU prvo stran pripravi v 45–50 ms in pri tem porabi manj kot 7 MB pomnilnika.</dd></div>
-<div><dt>Podprte knjige</dt><dd>EPUB 2 in 3, s prelivnim besedilom ali fiksno postavitvijo. Prikaže tudi tabele, opombe in slike PNG, JPEG, GIF, WebP in SVG.</dd></div>
+<div><dt>Hitrost</dt><dd>Na inkBOOKU prvo stran pripravi v 45–50 ms in med branjem porabi <span class="nb">6–9 MB</span> pomnilnika.</dd></div>
+<div><dt>Standard EPUB</dt><dd>Opravi 76 % testov W3C za bralne sisteme EPUB 3.3.</dd></div>
 <div><dt>Za razvijalce</dt><dd>Napisan je v Zigu in ima majhen vmesnik C, zato ga lahko vgradiš v katero koli aplikacijo ali napravo. Brskalnika ne potrebuje, do datotek in omrežja pa ne dostopa. Izriše tudi knjigo na vrhu te strani.</dd></div>
 </dl>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Kaj Kons zna in česa ne</h2>
+<div class="two can">
+<div><h3>Zna</h3>
+<dl class="facts">
+<div><dt>Prikazati EPUB 2 in 3</dt><dd>S prelivnim besedilom ali fiksno postavitvijo, s tabelami, opombami in slikami PNG, JPEG, GIF, WebP in SVG.</dd></div>
+<div><dt>Prilagoditi stran</dt><dd>Nastaviš lahko velikost črk, razmik med vrsticami in robove.</dd></div>
+<div><dt>Poiskati knjige na bralniku</dt><dd>Pokaže datoteke EPUB iz map Download, Books in Documents, ti pa izbereš, katere dodaš.</dd></div>
+<div><dt>Govoriti slovensko in angleško</dt><dd>Vsa aplikacija je v obeh jezikih.</dd></div>
+</dl></div>
+<div><h3>Ne zna</h3>
+<dl class="facts">
+<div><dt>Iskati in označevati</dt><dd>Po knjigi ne moreš iskati, dodajati zaznamkov ali označevati besedila.</dd></div>
+<div><dt>Brati na glas</dt><dd>Govora in zvoka ni.</dd></div>
+<div><dt>Odpreti zaščitenih knjig</dt><dd>Knjige z zaščito DRM ostanejo zaprte.</dd></div>
+<div><dt>Prikazati formul in pisav od desne proti levi</dt><dd>Zapisa MathML, arabščine in hebrejščine ne podpira.</dd></div>
+</dl></div>
+</div>
 </div></section>
 
 <section class="band white clip"><div class="wrap name">
 <div class="year fig" aria-hidden="true">1926</div>
 <div class="txt"><h2>Od kod ime Kons</h2><p>Srečko Kosovel, pesnik s Krasa, je v letih 1925 in 1926 pisal <i>konse</i>: pesmi, v katerih se besede mešajo s številkami, formulami in puščicami, na papirju pa so razporejene kot kolaž. Aplikacija se imenuje po njih, njihovemu videzu pa sledijo tudi začetki poglavij.</p></div>
+</div></section>
+
+<section class="band dark"><div class="wrap end">
+<h2>Preizkusi s svojo knjigo</h2>
+<div><p>Odpre se v tvojem brskalniku, na vrhu te strani.</p>
+<a class="go" href="#book" data-own><span>Odpri svoj EPUB</span></a></div>
 </div></section>
 </main>
 <footer><div class="wrap">
@@ -107,6 +133,6 @@
 <a href="privacy/">Zasebnost</a>
 <span class="lic"><span>Kons: GPLv3</span> <span>libkons: MIT</span></span>
 </div></footer>
-<script type="module" src="../live/live.js?v=752e766e"></script>
+<script type="module" src="../live/live.js?v=6a452cd6"></script>
 </body>
 </html>

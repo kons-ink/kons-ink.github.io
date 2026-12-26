@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Kons measures opening a book</title>
+<meta name="description" content="The device, the book, the versions and the steps behind the comparison of Kons, KOReader and Readium.">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="canonical" href="https://kons.ink/benchmark/">
+<link rel="alternate" hreflang="en" href="https://kons.ink/benchmark/">
+<link rel="alternate" hreflang="sl" href="https://kons.ink/sl/meritev/">
+<link rel="alternate" hreflang="x-default" href="https://kons.ink/benchmark/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Kons measures opening a book">
+<meta property="og:description" content="The device, the book, the versions and the steps behind the comparison of Kons, KOReader and Readium.">
+<meta property="og:url" content="https://kons.ink/benchmark/">
+<meta property="og:image" content="https://kons.ink/img/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kons">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon-180.png">
+<link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=9881fe08">
+</head>
+<body>
+<header class="top"><a class="home" href="../"><img src="../img/kons-wordmark.svg" alt="Back to Kons" width="105" height="36"></a><a href="../sl/meritev/" lang="sl" hreflang="sl">Slovenščina</a></header>
+<main class="band"><div class="wrap"><div class="text">
+<h1>How we measure</h1>
+<p class="lead">We tap a book’s title and time how long it takes until its first page is on the screen. All three apps get the same tap, from the same program, on the same device.</p>
+<h2>Results</h2>
+<table>
+<thead><tr><th scope="col">App</th><th scope="col">New book</th><th scope="col">Range</th><th scope="col">Again</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kons</th><td>1.06 s</td><td>0.98–1.28</td><td>1.04 s</td></tr>
+<tr><th scope="row">KOReader</th><td>2.13 s</td><td>2.10–2.25</td><td>1.02 s</td></tr>
+<tr><th scope="row">Readium</th><td>3.63 s</td><td>3.62–3.70</td><td>–</td></tr>
+</tbody>
+</table>
+<h2>Device and book</h2>
+<p>An inkBOOK Calypso Plus with Android 8.1. The book is <i>Na klancu</i>, a Slovenian novel: 149&nbsp;kB, most of it in one long chapter.</p>
+<h2>Apps</h2>
+<p>An optimised development build of Kons, KOReader v2026.07.1 and Readium 3.4.0. Readium is a library for making apps, so we put it in a small app of our own with its default settings.</p>
+<h2>One run</h2>
+<p>The app is started afresh and rests for 7 seconds on its list of books. Then comes the tap. The time ends with the first screen capture that shows the page. The refresh of the e-paper itself is not included, for any of the apps.</p>
+<h2>New book and again</h2>
+<p>For a new book, everything the app had saved about it is deleted before each run. “Again” means the book was opened before and the app was then restarted. We did not measure that separately for Readium.</p>
+<h2>The number</h2>
+<p>The apps take turns. The first run is not counted; the number is the median of the next five, accurate to about 0.1 s.</p>
+<h2>What to keep in mind</h2>
+<p>We make Kons and we did the measuring. Each app shows the page in its own default style, so the pages are not identical. Readium varies a lot with this book: when Android had compiled the app differently, it took about 9 s.</p>
+</div></div></main>
+<footer><div class="wrap">
+<a href="mailto:hello@kons.ink">hello@kons.ink</a>
+<a href="../privacy/">Privacy</a>
+<span class="lic"><span>Kons: GPLv3</span> <span>libkons: MIT</span></span>
+</div></footer>
+</body>
+</html>

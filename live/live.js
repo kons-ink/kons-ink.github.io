@@ -125,7 +125,9 @@ class Live {
     this.ends(true, false); // the picture is the first page
     this.file = root.querySelector('input[type=file]');
     this.sheet.querySelector('[data-do=open]').addEventListener('click', () => this.file.click());
-    this.file.addEventListener('change', () => { const f = this.file.files[0]; this.file.value = ''; if (f) this.run(() => this.own(f)); });
+    this.file.addEventListener('change', () => { const f = this.file.files[0]; this.file.value = ''; if (f) { this.sheet.scrollIntoView({ block: 'start' }); this.run(() => this.own(f)); } });
+    // The invitation at the foot of the page opens the same picker.
+    for (const a of document.querySelectorAll('[data-own]')) a.addEventListener('click', e => { e.preventDefault(); this.file.click(); });
     this.page = document.createElement('div');
     this.page.className = 'page'; this.page.tabIndex = 0; this.page.setAttribute('role', 'group'); this.page.setAttribute('aria-label', this.t.label);
     this.picture.replaceWith(this.page); this.page.append(this.picture);

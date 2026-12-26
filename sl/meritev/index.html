@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kako merimo odpiranje knjige</title>
+<meta name="description" content="Naprava, knjiga, različice in potek meritev za primerjavo aplikacij Kons, KOReader in Readium.">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="canonical" href="https://kons.ink/sl/meritev/">
+<link rel="alternate" hreflang="en" href="https://kons.ink/benchmark/">
+<link rel="alternate" hreflang="sl" href="https://kons.ink/sl/meritev/">
+<link rel="alternate" hreflang="x-default" href="https://kons.ink/benchmark/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kako merimo odpiranje knjige">
+<meta property="og:description" content="Naprava, knjiga, različice in potek meritev za primerjavo aplikacij Kons, KOReader in Readium.">
+<meta property="og:url" content="https://kons.ink/sl/meritev/">
+<meta property="og:image" content="https://kons.ink/img/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kons">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon-180.png">
+<link rel="preload" href="../../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=9881fe08">
+</head>
+<body>
+<header class="top"><a class="home" href="../"><img src="../../img/kons-wordmark.svg" alt="Nazaj na Kons" width="105" height="36"></a><a href="../../benchmark/" lang="en" hreflang="en">English</a></header>
+<main class="band"><div class="wrap"><div class="text">
+<h1>Kako merimo</h1>
+<p class="lead">Dotaknemo se naslova knjige in izmerimo, koliko časa mine, da se na zaslonu pokaže prva stran. Vse tri aplikacije dobijo enak dotik istega programa na isti napravi.</p>
+<h2>Rezultati</h2>
+<table>
+<thead><tr><th scope="col">Aplikacija</th><th scope="col">Nova knjiga</th><th scope="col">Razpon</th><th scope="col">Ponovno</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kons</th><td>1,06 s</td><td>0,98–1,28</td><td>1,04 s</td></tr>
+<tr><th scope="row">KOReader</th><td>2,13 s</td><td>2,10–2,25</td><td>1,02 s</td></tr>
+<tr><th scope="row">Readium</th><td>3,63 s</td><td>3,62–3,70</td><td>–</td></tr>
+</tbody>
+</table>
+<h2>Naprava in knjiga</h2>
+<p>Bralnik inkBOOK Calypso Plus z Androidom 8.1. Knjiga je Cankarjev roman <i>Na klancu</i>: velika je 149&nbsp;kB, večina besedila pa je v enem dolgem poglavju.</p>
+<h2>Aplikacije</h2>
+<p>Optimizirana razvojna različica Konsa, KOReader v2026.07.1 in Readium 3.4.0. Readium je knjižnica za izdelavo aplikacij, zato smo zanj naredili majhno aplikacijo s privzetimi nastavitvami.</p>
+<h2>Ena meritev</h2>
+<p>Aplikacijo zaženemo na novo in počakamo 7 sekund, da se na seznamu knjig umiri. Nato sledi dotik. Čas se ustavi pri prvem posnetku zaslona, na katerem je stran. Osvežitev samega e-papirja ni všteta pri nobeni aplikaciji.</p>
+<h2>Nova knjiga in ponovno odpiranje</h2>
+<p>Pri novi knjigi pred vsako meritvijo izbrišemo vse, kar si je aplikacija o njej shranila. Pri ponovnem odpiranju je bila knjiga že odprta, aplikacijo pa smo potem znova zagnali. Za Readium tega nismo merili posebej.</p>
+<h2>Številka</h2>
+<p>Aplikacije merimo izmenično. Prva meritev ne šteje, številka pa je mediana naslednjih petih in je natančna na približno 0,1 s.</p>
+<h2>Kaj je dobro vedeti</h2>
+<p>Kons razvijamo sami in tudi merili smo sami. Vsaka aplikacija stran prikaže v svojem privzetem slogu, zato strani niso enake. Readium pri tej knjigi močno niha: ko je Android aplikacijo prevedel drugače, je potreboval približno 9 s.</p>
+</div></div></main>
+<footer><div class="wrap">
+<a href="mailto:hello@kons.ink">hello@kons.ink</a>
+<a href="../privacy/">Zasebnost</a>
+<span class="lic"><span>Kons: GPLv3</span> <span>libkons: MIT</span></span>
+</div></footer>
+</body>
+</html>

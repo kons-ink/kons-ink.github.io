@@ -6,6 +6,7 @@ The Kons website: plain HTML and CSS, no build step, no third-party requests. On
 |---|---|
 | `index.html`, `sl/index.html` | front page, English and Slovenian: change both |
 | `privacy/`, `sl/privacy/` | privacy policy |
+| `benchmark/`, `sl/meritev/` | how opening a book was measured |
 | `style.css`, `fonts/`, `img/` | look, fonts (SIL OFL 1.1), logo and pages drawn by libkons |
 | `live/` | the live page: libkons as WebAssembly, its fonts, theme, two public-domain books, and `LICENSES.txt` (must ship with them) |
 | `CNAME`, `.nojekyll` | GitHub Pages: the domain, and serve the files as they are |
