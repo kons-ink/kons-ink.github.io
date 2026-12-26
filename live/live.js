@@ -115,11 +115,16 @@ class Live {
     this.picture = this.sheet.querySelector('img');
     this.say = this.sheet.querySelector('[data-say]');
     this.t = root.dataset; // the words, in the page's language
+    this.note = this.say.innerHTML; // what the line under the book says when nothing is happening
     this.at = { chapter: 0, page: 0 }; this.lengths = [];
-    const on = (what, fn) => root.querySelector(`[data-do=${what}]`).addEventListener('click', () => this.run(fn));
-    on('next', () => this.turn(1)); on('back', () => this.turn(-1));
+    this.buttons = {};
+    for (const [what, by] of [['back', -1], ['next', 1]]) {
+      const b = this.buttons[what] = root.querySelector(`[data-do=${what}]`);
+      b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') !== 'true') this.run(() => this.turn(by)); });
+    }
+    this.ends(true, false); // the picture is the first page
     this.file = root.querySelector('input[type=file]');
-    root.querySelector('[data-do=open]').addEventListener('click', () => this.file.click());
+    this.sheet.querySelector('[data-do=open]').addEventListener('click', () => this.file.click());
     this.file.addEventListener('change', () => { const f = this.file.files[0]; this.file.value = ''; if (f) this.run(() => this.own(f)); });
     this.page = document.createElement('div');
     this.page.className = 'page'; this.page.tabIndex = 0; this.page.setAttribute('role', 'group'); this.page.setAttribute('aria-label', this.t.label);
@@ -145,7 +150,7 @@ class Live {
     this.sheet.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) this.run(() => this.own(f)); });
     let width = innerWidth, wait;
     addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; clearTimeout(wait); wait = setTimeout(() => this.canvas && this.page.clientWidth && this.run(() => this.resize()), 200); });
-    root.hidden = false;
+    root.hidden = false; this.sheet.querySelector('.invite').hidden = false;
   }
 
   // One thing at a time: a second press while loading is ignored.
@@ -187,6 +192,11 @@ class Live {
     }
     return n;
   }
+  // Back rests on the first page and Next on the last; they keep the focus, so not `disabled`.
+  ends(first, last) {
+    this.buttons.back.setAttribute('aria-disabled', first);
+    this.buttons.next.setAttribute('aria-disabled', last);
+  }
   linear(i) { return this.lib.k.kons_doc_chapter_linear(this.lib.doc, i) !== 0; }
 
   async turn(by) {
@@ -201,19 +211,19 @@ class Live {
       if (c < 0 || c >= lib.count) { page = this.at.page; lib.go(chapter); this.say.textContent = by < 0 ? this.t.first : this.t.last; if (this.canvas) return; } // the first press still swaps the picture for the live page
       else { chapter = c; page = by < 0 ? lib.pages() - 1 : 0; }
     }
-    this.at = { chapter, page };
-    this.show(true);
+    this.at = { chapter, page }; this.place = null;
+    this.show();
   }
 
   // A new width: lay the book out again and stay at the same place.
   async resize() {
     await this.ready();
     this.lib.go(this.at.chapter);
-    const place = this.lib.offset(this.at.page);
+    const place = this.place ??= this.lib.offset(this.at.page); // kept through several resizes, so it doesn't drift
     this.setup();
     if (!this.lib.go(this.at.chapter)) throw new Error('chapter');
     this.at.page = this.lib.pageFor(place);
-    this.show(true);
+    this.show();
   }
 
   async own(file) {
@@ -223,27 +233,24 @@ class Live {
     if (!lib.assets.bold) { lib.assets.bold = await bytes('ebgaramond-bold.ttf'); lib.fonts.bold = lib.put(lib.assets.bold); }
     const old = lib.book, at = this.at;
     lib.close();
-    const t0 = performance.now();
     lib.book = lib.put(data);
     try {
       this.setup();
       let c = 0;
       while (c < lib.count && !(this.linear(c) && lib.go(c))) c++;
       if (c >= lib.count) throw new Error('empty');
-      this.at = { chapter: c, page: 0 };
-      this.show(true, t0);
+      this.at = { chapter: c, page: 0 }; this.place = null;
+      this.show();
     } catch (e) { this.at = at; throw e; } // fail() puts the previous book back
     this.good = data;
     lib.k.wasm_free(old[0]);
   }
 
-  show(speak, since) {
+  show(speak = true) {
     const lib = this.lib, { chapter, page } = this.at;
     const folio = this.before(chapter) + page + 1;
     lib.go(chapter);
-    const t0 = since ?? performance.now();
     const gray = lib.render(page, folio);
-    const ms = performance.now() - t0;
     if (!this.canvas) {
       this.canvas = document.createElement('canvas');
       this.canvas.setAttribute('role', 'img');
@@ -255,7 +262,11 @@ class Live {
     for (let i = 0; i < out.length; i++) out[i] = 0xff000000 | gray[i] * 0x010101;
     cx.putImageData(image, 0, 0);
     this.canvas.setAttribute('aria-label', `${lib.meta(1)}, ${this.t.page} ${folio}`);
-    if (speak) this.say.textContent = (since === undefined ? this.t.drawn : this.t.opened).replace('{ms}', ms.toLocaleString(document.documentElement.lang, { maximumFractionDigits: ms < 10 ? 1 : 0 }));
+    let first = page === 0, last = page === lib.pages() - 1;
+    for (let c = 0; first && c < chapter; c++) if (this.linear(c)) first = false;
+    for (let c = chapter + 1; last && c < lib.count; c++) if (this.linear(c)) last = false;
+    this.ends(first, last);
+    if (speak) { this.say.innerHTML = this.note; this.root.querySelector('[data-at]').textContent = `${this.t.page} ${folio}`; }
   }
 }
 
