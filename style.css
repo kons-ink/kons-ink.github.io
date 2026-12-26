@@ -89,15 +89,10 @@ h3{font-size:24px;line-height:1.2;font-weight:600}
 .net svg{display:block;width:100%;height:auto}
 .net text{font-family:var(--words);fill:var(--ink)}
 
-.name{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
-.year{position:relative;width:fit-content;font-size:clamp(130px,19vw,260px);letter-spacing:-.01em}
-.year::after{content:"";position:absolute;left:36%;top:44%;width:66%;height:.085em;background:var(--red);transform:rotate(-5deg);transform-origin:left}
-.name .txt{position:relative;background:#fff;padding:8px 0 8px 28px}
-.name h2{margin-bottom:20px}
-.clip{overflow:clip}
 
 footer{padding:36px var(--side) 48px;border-top:3px double var(--ink);font-size:18px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center}
+footer p{flex-basis:100%}
 footer .lic{display:inline-flex;gap:0 32px;white-space:nowrap}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
@@ -113,8 +108,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .text th:last-child,.text td:last-child{padding-right:0}
 
 @media(max-width:900px){
-  .two,.name{grid-template-columns:minmax(0,1fr)}
-  .name .txt{padding-left:0}
+  .two{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:800px){
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
