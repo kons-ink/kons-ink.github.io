@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Kons measures opening a book</title>
-<meta name="description" content="The device, the book, the versions and the steps behind the comparison of Kons, KOReader and Readium.">
+<meta name="description" content="The device, the books, the versions and the steps behind the comparison of Kons, KOReader and Readium.">
 <meta name="theme-color" content="#F4F1EA">
 <link rel="canonical" href="https://kons.ink/benchmark/">
 <link rel="alternate" hreflang="en" href="https://kons.ink/benchmark/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://kons.ink/benchmark/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How Kons measures opening a book">
-<meta property="og:description" content="The device, the book, the versions and the steps behind the comparison of Kons, KOReader and Readium.">
+<meta property="og:description" content="The device, the books, the versions and the steps behind the comparison of Kons, KOReader and Readium.">
 <meta property="og:url" content="https://kons.ink/benchmark/">
 <meta property="og:image" content="https://kons.ink/img/og-1200x630.png">
 <meta property="og:image:width" content="1200">
@@ -30,27 +30,36 @@
 <main class="band"><div class="wrap"><div class="text">
 <h1>How we measure</h1>
 <p class="lead">We tap a book’s title and time how long it takes until its first page is on the screen. All three apps get the same tap, from the same program, on the same device.</p>
-<h2>Results</h2>
+<h2>Na klancu</h2>
 <table>
 <thead><tr><th scope="col">App</th><th scope="col">New book</th><th scope="col">Range</th><th scope="col">Again</th></tr></thead>
 <tbody>
-<tr><th scope="row">Kons</th><td>1.06 s</td><td>0.98–1.28</td><td>1.04 s</td></tr>
-<tr><th scope="row">KOReader</th><td>2.13 s</td><td>2.10–2.25</td><td>1.02 s</td></tr>
-<tr><th scope="row">Readium</th><td>3.63 s</td><td>3.62–3.70</td><td>–</td></tr>
+<tr><th scope="row">Kons</th><td>1.06 s</td><td>0.98–1.19</td><td>1.06 s</td></tr>
+<tr><th scope="row">KOReader</th><td>2.11 s</td><td>2.07–2.15</td><td>1.04 s</td></tr>
+<tr><th scope="row">Readium</th><td>3.61 s</td><td>3.50–3.62</td><td>3.61 s</td></tr>
 </tbody>
 </table>
-<h2>Device and book</h2>
-<p>An inkBOOK Calypso Plus with Android 8.1. The book is <i>Na klancu</i>, a Slovenian novel: 149&nbsp;kB, most of it in one long chapter.</p>
+<h2>Martin Krpan</h2>
+<table>
+<thead><tr><th scope="col">App</th><th scope="col">New book</th><th scope="col">Range</th><th scope="col">Again</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kons</th><td>1.07 s</td><td>0.99–1.10</td><td>1.04 s</td></tr>
+<tr><th scope="row">KOReader</th><td>1.25 s</td><td>1.22–1.27</td><td>1.25 s</td></tr>
+<tr><th scope="row">Readium</th><td>4.49 s</td><td>4.30–4.53</td><td>4.46 s</td></tr>
+</tbody>
+</table>
+<h2>Device and books</h2>
+<p>An inkBOOK Calypso Plus with Android 8.1, with Wi-Fi off. <i>Na klancu</i> is a Slovenian novel: 149&nbsp;kB, most of it in one long chapter. <i>Martin Krpan</i> is a short story, 37&nbsp;kB. The figures on the front page are for <i>Na klancu</i>.</p>
 <h2>Apps</h2>
-<p>An optimised development build of Kons, KOReader v2026.07.1 and Readium 3.4.0. Readium is a library for making apps, so we put it in a small app of our own with its default settings.</p>
+<p>An optimised development build of Kons, KOReader v2026.07.1 and Readium 3.4.0, all with their default settings and in the state Android leaves an app in right after installation. Readium is a library for making apps, so we put it in a small app of our own.</p>
 <h2>One run</h2>
-<p>The app is started afresh and rests for 7 seconds on its list of books. Then comes the tap. The time ends with the first screen capture that shows the page. The refresh of the e-paper itself is not included, for any of the apps.</p>
+<p>The app is started afresh and rests for 7 seconds on a list with one book. Then comes the tap. The time ends with the first screen capture that shows the page. The refresh of the e-paper itself is not included, for any of the apps.</p>
 <h2>New book and again</h2>
-<p>For a new book, everything the app had saved about it is deleted before each run. “Again” means the book was opened before and the app was then restarted. We did not measure that separately for Readium.</p>
-<h2>The number</h2>
-<p>The apps take turns. The first run is not counted; the number is the median of the next five, accurate to about 0.1 s.</p>
+<p>For a new book, everything the app had saved about it is deleted before each run. “Again” means the book was opened before and the app was then restarted.</p>
+<h2>The numbers</h2>
+<p>The apps take turns. The first run is not counted; the time is the median of the next ten. The range is for a new book and leaves out the fastest and the slowest tenth. The method is accurate to about 0.1 s, so we count smaller differences as a tie.</p>
 <h2>What to keep in mind</h2>
-<p>We make Kons and we did the measuring. Each app shows the page in its own default style, so the pages are not identical. Readium varies a lot with this book: when Android had compiled the app differently, it took about 9 s.</p>
+<p>We make Kons and we did the measuring. Each app shows the page in its own default style, so the pages are not identical. The differences depend on the book: with the short <i>Martin Krpan</i>, KOReader is only about 0.2 s behind Kons.</p>
 </div></div></main>
 <footer><div class="wrap">
 
